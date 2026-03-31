@@ -15,10 +15,15 @@ parser.add_argument('-i', '--import_file', help='When importing, a json to impor
 parser.add_argument('-m', '--mode', help='Mode must be i=Import,e=Export,c=create', required=True)
 parser.add_argument('-c', '--creation_json', help='when creating a simple source, the json used to specify the reduced stats', default="")
 parser.add_argument('-d', '--controller_domain', help='controller domain to import to or export from', required=True)
+parser.add_argument('-s', '--secure', help='specify for https', action='store_true')
+parser.add_argument('-p', '--port', help='specify port', default="8090")
 
 args = parser.parse_args()
 
-controller=f"http://{args.controller_domain}:8090/controller"
+proto = "http"
+if args.secure:
+    proto = "https"
+controller=f"{proto}://{args.controller_domain}:{args.port}/controller"
 
 def main():
     login_to_controller()
